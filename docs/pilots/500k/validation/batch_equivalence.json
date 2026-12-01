@@ -1,0 +1,5 @@
+{
+  "checkpoints_checked": 30,
+  "reference_episodes_per_checkpoint": 10,
+  "max_absolute_difference": 0.0
+}

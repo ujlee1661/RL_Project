@@ -1,0 +1,11 @@
+{
+  "status": "completed",
+  "models": 30,
+  "actual_training_timesteps": 15000000,
+  "validation_episode_records": 60000,
+  "test_used": false,
+  "source_and_runtime_match": true,
+  "common_path_hashes_verified": true,
+  "wall_minutes": 16.825128360589346,
+  "original_sequential_evaluation_checked": true
+}

@@ -1,0 +1,10 @@
+{
+  "runner_sha256": "ce5b0285d4b5a74c1286a9dacf09b73223c368385a780ad24f73971f24cfd05c",
+  "jobs": 3,
+  "started_unix": 1796123169.0266612,
+  "status": "completed",
+  "training": "fresh initialization, same seeds; cost-separated processes",
+  "evaluation": "TradingEnv steps with batched deterministic inference",
+  "finished_unix": 1796124178.5343628,
+  "wall_minutes": 16.825128360589346
+}
