@@ -1,0 +1,503 @@
+{
+  "status": "completed",
+  "kind": "mixed-sigma validation pilot",
+  "models": 12,
+  "training_steps": 6000000,
+  "evaluation_records": 120000,
+  "wall_minutes": 8.559948484102884,
+  "test_used": false,
+  "common_paths_verified": true,
+  "estimated_history_action_independence_verified": true,
+  "overall": [
+    {
+      "cost": 0.3,
+      "policy": "baseline",
+      "mean_profit": 24.94894077150547,
+      "mean_regret": 3.5089640346690247,
+      "profit_minus_baseline": 0.0,
+      "gain_ci_low": 0.0,
+      "gain_ci_high": 0.0,
+      "per_seed": {
+        "0": {
+          "mean_profit": 24.850463522087615,
+          "mean_regret": 3.6074412840868773,
+          "profit_minus_baseline": 0.0
+        },
+        "1": {
+          "mean_profit": 25.04741802092332,
+          "mean_regret": 3.410486785251172,
+          "profit_minus_baseline": 0.0
+        }
+      }
+    },
+    {
+      "cost": 0.3,
+      "policy": "oracle",
+      "mean_profit": 27.27993448466686,
+      "mean_regret": 1.1779703215076318,
+      "profit_minus_baseline": 2.3309937131613943,
+      "gain_ci_low": 1.2152147853471276,
+      "gain_ci_high": 3.446772640975661,
+      "per_seed": {
+        "0": {
+          "mean_profit": 27.093643529191084,
+          "mean_regret": 1.3642612769834102,
+          "profit_minus_baseline": 2.2431800071034687
+        },
+        "1": {
+          "mean_profit": 27.46622544014264,
+          "mean_regret": 0.9916793660318537,
+          "profit_minus_baseline": 2.41880741921932
+        }
+      }
+    },
+    {
+      "cost": 0.3,
+      "policy": "estimated50",
+      "mean_profit": 26.475371425569755,
+      "mean_regret": 1.9825333806047363,
+      "profit_minus_baseline": 1.5264306540642885,
+      "gain_ci_low": -3.9747585910490555,
+      "gain_ci_high": 7.027619899177632,
+      "per_seed": {
+        "0": {
+          "mean_profit": 25.94394119299625,
+          "mean_regret": 2.5139636131782437,
+          "profit_minus_baseline": 1.0934776709086336
+        },
+        "1": {
+          "mean_profit": 27.006801658143264,
+          "mean_regret": 1.4511031480312289,
+          "profit_minus_baseline": 1.9593836372199434
+        }
+      }
+    },
+    {
+      "cost": 1.0,
+      "policy": "baseline",
+      "mean_profit": -0.00013235060434016517,
+      "mean_regret": 6.1234895922882515,
+      "profit_minus_baseline": 0.0,
+      "gain_ci_low": 0.0,
+      "gain_ci_high": 0.0,
+      "per_seed": {
+        "0": {
+          "mean_profit": -0.00026470120868033034,
+          "mean_regret": 6.1236219428925915,
+          "profit_minus_baseline": 0.0
+        },
+        "1": {
+          "mean_profit": 0.0,
+          "mean_regret": 6.1233572416839115,
+          "profit_minus_baseline": 0.0
+        }
+      }
+    },
+    {
+      "cost": 1.0,
+      "policy": "oracle",
+      "mean_profit": 2.963441692044761,
+      "mean_regret": 3.15991554963915,
+      "profit_minus_baseline": 2.9635740426491015,
+      "gain_ci_low": -3.2208953566893745,
+      "gain_ci_high": 9.148043441987578,
+      "per_seed": {
+        "0": {
+          "mean_profit": 3.450037638972982,
+          "mean_regret": 2.673319602710929,
+          "profit_minus_baseline": 3.4503023401816626
+        },
+        "1": {
+          "mean_profit": 2.47684574511654,
+          "mean_regret": 3.6465114965673715,
+          "profit_minus_baseline": 2.47684574511654
+        }
+      }
+    },
+    {
+      "cost": 1.0,
+      "policy": "estimated50",
+      "mean_profit": 2.9118239051438586,
+      "mean_regret": 3.2115333365400525,
+      "profit_minus_baseline": 2.911956255748199,
+      "gain_ci_low": -8.966512064588914,
+      "gain_ci_high": 14.790424576085313,
+      "per_seed": {
+        "0": {
+          "mean_profit": 3.8465472858122087,
+          "mean_regret": 2.2768099558717028,
+          "profit_minus_baseline": 3.8468119870208892
+        },
+        "1": {
+          "mean_profit": 1.9771005244755087,
+          "mean_regret": 4.146256717208402,
+          "profit_minus_baseline": 1.9771005244755087
+        }
+      }
+    }
+  ],
+  "cells": [
+    {
+      "cost": 0.3,
+      "sigma_ratio": 0.25,
+      "baseline_profit": 49.379510132147836,
+      "baseline_regret": 1.504934858885594,
+      "oracle_profit": 50.74450597647745,
+      "oracle_regret": 0.13993901455598182,
+      "estimated50_profit": 50.406561769201815,
+      "estimated50_regret": 0.47788322183161525,
+      "bayes_sample_profit": 50.884444991033426,
+      "dp_expected_profit": 50.8151155621776
+    },
+    {
+      "cost": 0.3,
+      "sigma_ratio": 0.5,
+      "baseline_profit": 43.839761888951685,
+      "baseline_regret": 0.8791301179114122,
+      "oracle_profit": 44.55394970344935,
+      "oracle_regret": 0.1649423034137428,
+      "estimated50_profit": 44.591559704760996,
+      "estimated50_regret": 0.1273323021020913,
+      "bayes_sample_profit": 44.7188920068631,
+      "dp_expected_profit": 45.08237528316618
+    },
+    {
+      "cost": 0.3,
+      "sigma_ratio": 1.0,
+      "baseline_profit": 30.332880473068894,
+      "baseline_regret": 0.6903786736927524,
+      "oracle_profit": 30.80069576295571,
+      "oracle_regret": 0.2225633838059372,
+      "estimated50_profit": 30.73308478358169,
+      "estimated50_regret": 0.29017436317995854,
+      "bayes_sample_profit": 31.023259146761646,
+      "dp_expected_profit": 31.17299619526016
+    },
+    {
+      "cost": 0.3,
+      "sigma_ratio": 2.0,
+      "baseline_profit": 9.44137680601074,
+      "baseline_regret": 3.6070761560676665,
+      "oracle_profit": 11.93138071685215,
+      "oracle_regret": 1.1170722452262571,
+      "estimated50_profit": 11.254440735916504,
+      "estimated50_regret": 1.794012226161902,
+      "bayes_sample_profit": 13.048452962078406,
+      "dp_expected_profit": 13.20420982745444
+    },
+    {
+      "cost": 0.3,
+      "sigma_ratio": 4.0,
+      "baseline_profit": -8.24882544265181,
+      "baseline_regret": 10.863300366787698,
+      "oracle_profit": -1.6308597364003532,
+      "oracle_regret": 4.2453346605362405,
+      "estimated50_profit": -4.608789865612226,
+      "estimated50_regret": 7.223264789748114,
+      "bayes_sample_profit": 2.614474924135888,
+      "dp_expected_profit": 2.367970331911453
+    },
+    {
+      "cost": 1.0,
+      "sigma_ratio": 0.25,
+      "baseline_profit": 0.0,
+      "baseline_regret": 14.684261887210733,
+      "oracle_profit": 7.78094647419918,
+      "oracle_regret": 6.903315413011552,
+      "estimated50_profit": 8.169083924337759,
+      "estimated50_regret": 6.515177962872974,
+      "bayes_sample_profit": 14.684261887210733,
+      "dp_expected_profit": 14.652946101083572
+    },
+    {
+      "cost": 1.0,
+      "sigma_ratio": 0.5,
+      "baseline_profit": 0.0,
+      "baseline_regret": 11.264941869390318,
+      "oracle_profit": 5.951412369619334,
+      "oracle_regret": 5.313529499770984,
+      "estimated50_profit": 6.333042119928897,
+      "estimated50_regret": 4.9318997494614205,
+      "bayes_sample_profit": 11.264941869390318,
+      "dp_expected_profit": 11.289009451309726
+    },
+    {
+      "cost": 1.0,
+      "sigma_ratio": 1.0,
+      "baseline_profit": 0.0,
+      "baseline_regret": 4.626111785637034,
+      "oracle_profit": 2.093506977490331,
+      "oracle_regret": 2.5326048081467034,
+      "estimated50_profit": 2.5877349902123044,
+      "estimated50_regret": 2.0383767954247305,
+      "bayes_sample_profit": 4.626111785637034,
+      "dp_expected_profit": 4.573051816691603
+    },
+    {
+      "cost": 1.0,
+      "sigma_ratio": 2.0,
+      "baseline_profit": 0.0,
+      "baseline_regret": 0.041470666181471445,
+      "oracle_profit": 0.0,
+      "oracle_regret": 0.041470666181471445,
+      "estimated50_profit": -1.4914615757873304,
+      "estimated50_regret": 1.5329322419688023,
+      "bayes_sample_profit": 0.041470666181471445,
+      "dp_expected_profit": 0.17423577032003684
+    },
+    {
+      "cost": 1.0,
+      "sigma_ratio": 4.0,
+      "baseline_profit": -0.0006617530217008259,
+      "baseline_regret": 0.0006617530217008259,
+      "oracle_profit": -1.0086573610850398,
+      "oracle_regret": 1.0086573610850398,
+      "estimated50_profit": -1.0392799329723366,
+      "estimated50_regret": 1.0392799329723366,
+      "bayes_sample_profit": 0.0,
+      "dp_expected_profit": 2.8754518781303143e-09
+    }
+  ],
+  "paired": [
+    {
+      "cost": 0.3,
+      "sigma_ratio": 0.25,
+      "comparison": "oracle-baseline",
+      "mean": 1.3649958443296129,
+      "ci_low": -3.487065175977677,
+      "ci_high": 6.217056864636903,
+      "per_seed_gains": [
+        1.7468613282449965,
+        0.9831303604142292
+      ]
+    },
+    {
+      "cost": 0.3,
+      "sigma_ratio": 0.25,
+      "comparison": "estimated50-baseline",
+      "mean": 1.027051637053976,
+      "ci_low": -5.048159819389928,
+      "ci_high": 7.10226309349788,
+      "per_seed_gains": [
+        1.5051811479965878,
+        0.5489221261113642
+      ]
+    },
+    {
+      "cost": 0.3,
+      "sigma_ratio": 0.5,
+      "comparison": "oracle-baseline",
+      "mean": 0.7141878144976701,
+      "ci_low": -3.167174720869781,
+      "ci_high": 4.595550349865121,
+      "per_seed_gains": [
+        1.0196576708362173,
+        0.40871795815912293
+      ]
+    },
+    {
+      "cost": 0.3,
+      "sigma_ratio": 0.5,
+      "comparison": "estimated50-baseline",
+      "mean": 0.7517978158093186,
+      "ci_low": -2.8656431081380935,
+      "ci_high": 4.369238739756731,
+      "per_seed_gains": [
+        1.036496590861205,
+        0.46709904075743225
+      ]
+    },
+    {
+      "cost": 0.3,
+      "sigma_ratio": 1.0,
+      "comparison": "oracle-baseline",
+      "mean": 0.46781528988681487,
+      "ci_low": -1.9229938604939054,
+      "ci_high": 2.858624440267535,
+      "per_seed_gains": [
+        0.6559760507136936,
+        0.27965452905993615
+      ]
+    },
+    {
+      "cost": 0.3,
+      "sigma_ratio": 1.0,
+      "comparison": "estimated50-baseline",
+      "mean": 0.40020431051279637,
+      "ci_low": -0.8276168014407694,
+      "ci_high": 1.6280254224663622,
+      "per_seed_gains": [
+        0.496835927698843,
+        0.30357269332674974
+      ]
+    },
+    {
+      "cost": 0.3,
+      "sigma_ratio": 2.0,
+      "comparison": "oracle-baseline",
+      "mean": 2.490003910841409,
+      "ci_low": -10.310332541790576,
+      "ci_high": 15.290340363473394,
+      "per_seed_gains": [
+        1.4825955840898892,
+        3.497412237592929
+      ]
+    },
+    {
+      "cost": 0.3,
+      "sigma_ratio": 2.0,
+      "comparison": "estimated50-baseline",
+      "mean": 1.8130639299057645,
+      "ci_low": -8.266347190143657,
+      "ci_high": 11.892475049955186,
+      "per_seed_gains": [
+        1.019797070970835,
+        2.606330788840694
+      ]
+    },
+    {
+      "cost": 0.3,
+      "sigma_ratio": 4.0,
+      "comparison": "oracle-baseline",
+      "mean": 6.617965706251458,
+      "ci_low": 2.7151748137567067,
+      "ci_high": 10.52075659874621,
+      "per_seed_gains": [
+        6.310809401632545,
+        6.925122010870371
+      ]
+    },
+    {
+      "cost": 0.3,
+      "sigma_ratio": 4.0,
+      "comparison": "estimated50-baseline",
+      "mean": 3.6400355770395847,
+      "ci_low": -24.706973020822605,
+      "ci_high": 31.987044174901772,
+      "per_seed_gains": [
+        1.4090776170156945,
+        5.870993537063475
+      ]
+    },
+    {
+      "cost": 1.0,
+      "sigma_ratio": 0.25,
+      "comparison": "oracle-baseline",
+      "mean": 7.78094647419918,
+      "ci_low": -3.6487622690466157,
+      "ci_high": 19.210655217444973,
+      "per_seed_gains": [
+        8.68048406080089,
+        6.881408887597471
+      ]
+    },
+    {
+      "cost": 1.0,
+      "sigma_ratio": 0.25,
+      "comparison": "estimated50-baseline",
+      "mean": 8.169083924337759,
+      "ci_low": -11.933192851520221,
+      "ci_high": 28.27136070019574,
+      "per_seed_gains": [
+        9.751167417658671,
+        6.587000431016846
+      ]
+    },
+    {
+      "cost": 1.0,
+      "sigma_ratio": 0.5,
+      "comparison": "oracle-baseline",
+      "mean": 5.951412369619334,
+      "ci_low": -1.2937646268261798,
+      "ci_high": 13.196589366064847,
+      "per_seed_gains": [
+        6.521620165486059,
+        5.381204573752609
+      ]
+    },
+    {
+      "cost": 1.0,
+      "sigma_ratio": 0.5,
+      "comparison": "estimated50-baseline",
+      "mean": 6.333042119928897,
+      "ci_low": -4.2221935640726,
+      "ci_high": 16.888277803930393,
+      "per_seed_gains": [
+        7.163757184195934,
+        5.502327055661859
+      ]
+    },
+    {
+      "cost": 1.0,
+      "sigma_ratio": 1.0,
+      "comparison": "oracle-baseline",
+      "mean": 2.093506977490331,
+      "ci_low": 1.5163529265166904,
+      "ci_high": 2.6706610284639716,
+      "per_seed_gains": [
+        2.048083968577963,
+        2.1389299864026996
+      ]
+    },
+    {
+      "cost": 1.0,
+      "sigma_ratio": 1.0,
+      "comparison": "estimated50-baseline",
+      "mean": 2.5877349902123044,
+      "ci_low": -3.453930671192916,
+      "ci_high": 8.629400651617525,
+      "per_seed_gains": [
+        3.063224389828583,
+        2.112245590596026
+      ]
+    },
+    {
+      "cost": 1.0,
+      "sigma_ratio": 2.0,
+      "comparison": "oracle-baseline",
+      "mean": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "per_seed_gains": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "cost": 1.0,
+      "sigma_ratio": 2.0,
+      "comparison": "estimated50-baseline",
+      "mean": -1.4914615757873304,
+      "ci_low": -10.970913080285252,
+      "ci_high": 7.987989928710592,
+      "per_seed_gains": [
+        -0.745412562622146,
+        -2.237510588952515
+      ]
+    },
+    {
+      "cost": 1.0,
+      "sigma_ratio": 4.0,
+      "comparison": "oracle-baseline",
+      "mean": -1.007995608063339,
+      "ci_low": -13.832610916038051,
+      "ci_high": 11.816619699911373,
+      "per_seed_gains": [
+        0.0013235060434016517,
+        -2.0173147221700796
+      ]
+    },
+    {
+      "cost": 1.0,
+      "sigma_ratio": 4.0,
+      "comparison": "estimated50-baseline",
+      "mean": -1.0386181799506358,
+      "ci_low": -14.252330155873569,
+      "ci_high": 12.175093795972298,
+      "per_seed_gains": [
+        0.0013235060434016517,
+        -2.078559865944673
+      ]
+    }
+  ]
+}

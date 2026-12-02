@@ -1,0 +1,8 @@
+{
+  "status": "completed",
+  "rows": 750000,
+  "split": "validation",
+  "sensitivity": false,
+  "finished_unix": 1796197257.3471282,
+  "models": 75
+}

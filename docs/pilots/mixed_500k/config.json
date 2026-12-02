@@ -1,0 +1,68 @@
+{
+  "horizon": 100,
+  "tau": 1.0,
+  "sigma_ratios": [
+    0.25,
+    0.5,
+    1.0,
+    2.0,
+    4.0
+  ],
+  "costs": [
+    0.3,
+    1.0
+  ],
+  "calibration": 100,
+  "policies": {
+    "baseline": {
+      "mode": "none"
+    },
+    "oracle": {
+      "mode": "log_sigma"
+    },
+    "estimated50": {
+      "mode": "error_rms",
+      "window": 50
+    }
+  },
+  "seeds": [
+    0,
+    1
+  ],
+  "split_seeds": {
+    "train": 12001,
+    "validation": 22001,
+    "test": 32001
+  },
+  "episodes": {
+    "validation": 2000,
+    "test": 500
+  },
+  "total_timesteps": 500000,
+  "n_envs": 4,
+  "torch_threads": 1,
+  "network": [
+    64,
+    64
+  ],
+  "ppo": {
+    "learning_rate": 0.0003,
+    "n_steps": 500,
+    "batch_size": 100,
+    "n_epochs": 10,
+    "gamma": 1.0,
+    "gae_lambda": 0.95,
+    "clip_range": 0.2,
+    "ent_coef": 0.0,
+    "vf_coef": 0.5,
+    "max_grad_norm": 0.5,
+    "normalize_advantage": true
+  },
+  "sensitivity_deltas": [
+    -0.5,
+    -0.25,
+    0.0,
+    0.25,
+    0.5
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "status": "completed",
+  "jobs": 3,
+  "started_unix": 1796126574.8819468,
+  "runner_sha256": {
+    "run_mixed_pilot.py": "a817bfebe12bdf15f94ababdfe880cdc69c4d6e7979af26e3d3a4526d0433db4",
+    "run_pilot_parallel.py": "ce5b0285d4b5a74c1286a9dacf09b73223c368385a780ad24f73971f24cfd05c"
+  },
+  "training": "fresh mixture training; independent local process per policy",
+  "evaluation": "fixed validation paths only; batched deterministic TradingEnv rollouts",
+  "finished_unix": 1796127441.942013,
+  "wall_minutes": 14.451001103719076
+}

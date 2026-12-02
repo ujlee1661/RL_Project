@@ -1,0 +1,12 @@
+{
+  "status": "completed",
+  "models": 12,
+  "training_steps": 12000000,
+  "evaluation_records": 120000,
+  "wall_minutes": 14.451001103719076,
+  "test_used": false,
+  "common_paths_verified": true,
+  "source_and_runtime_match": true,
+  "selection_plan_saved_before_training": true,
+  "sequential_evaluation_max_difference": 2.7755575615628914e-16
+}

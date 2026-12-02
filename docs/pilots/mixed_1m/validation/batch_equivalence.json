@@ -1,0 +1,6 @@
+{
+  "checkpoints_checked": 12,
+  "model_sigma_cells": 60,
+  "reference_episodes": 600,
+  "max_absolute_difference": 2.7755575615628914e-16
+}

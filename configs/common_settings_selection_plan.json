@@ -1,0 +1,33 @@
+{
+  "status": "specified_before_1m_results",
+  "candidates": [
+    {
+      "config": "configs/mixed_pilot.json",
+      "steps": 500000,
+      "result": "results/mixed_pilot_v1"
+    },
+    {
+      "config": "configs/mixed_pilot_1m.json",
+      "steps": 1000000,
+      "result": "results/mixed_pilot_1m_v1"
+    }
+  ],
+  "only_changed_training_parameter": "total_timesteps",
+  "primary": "Mean over cost/sigma cells with exact DP B>=1 of max(mean Oracle paired regret,0)/max(0.5,0.1B); lower is better. Means average the same two training seeds.",
+  "practical_primary_tie_tolerance": 0.01,
+  "profit_guardrail": "The equal-weight mean profit across all cost/policy/sigma cells must not drop by more than 0.5 episode-profit units vs 500k.",
+  "low_profit_guardrail": "In Oracle cells with B<1 the worst mean paired regret must not worsen by more than 0.5 episode-profit units vs 500k.",
+  "selection_rule": "Choose 1m only if primary improves by more than 0.01 and both guardrails hold; otherwise retain 500k. Report per-policy regressions, worst cells and seed variation even when guardrails hold.",
+  "not_selection_objective": "Oracle-minus-Baseline or Estimated-minus-Baseline gaps are not selection criteria.",
+  "main_training_seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "main_scope": "All five policies, all three costs, same chosen PPO configuration and training budget; final checkpoints only.",
+  "test_data_used": false,
+  "search_scope": "Select among 500k and 1m at the existing PPO settings; no claim of global hyperparameter optimality.",
+  "remaining_learning_gap": "Freeze the best eligible candidate and disclose residual gaps rather than adding unbounded tuning."
+}

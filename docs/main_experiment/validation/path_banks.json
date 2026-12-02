@@ -1,0 +1,27 @@
+[
+  {
+    "sigma_ratio": 0.25,
+    "episodes": 2000,
+    "sha256": "657360880e0ef85a4259853c534928433f2d2155622c9e98007f0b6f64e40bd0"
+  },
+  {
+    "sigma_ratio": 0.5,
+    "episodes": 2000,
+    "sha256": "057494b0df5189bb7910fd1f5cf8f27f94349eaac8c029db44a46a4f28aaf983"
+  },
+  {
+    "sigma_ratio": 1.0,
+    "episodes": 2000,
+    "sha256": "5df9b49679613de4dfb0315b1344f6a894dd4146976a709dff0237b0af9efd3a"
+  },
+  {
+    "sigma_ratio": 2.0,
+    "episodes": 2000,
+    "sha256": "527c9c1db8aae688f1032c46d678c4e31b0d1e32e3b5ce5597df491d9ff0c4d0"
+  },
+  {
+    "sigma_ratio": 4.0,
+    "episodes": 2000,
+    "sha256": "809423aa9456ab8f5cbb7186bc5fb94030d94cd3fa6b220859f485040da06455"
+  }
+]

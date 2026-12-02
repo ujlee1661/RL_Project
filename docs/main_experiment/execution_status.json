@@ -1,0 +1,20 @@
+{
+  "status": "completed",
+  "client_date": "2026-12-02",
+  "timezone": "Asia/Seoul",
+  "models": 75,
+  "training_steps": 75000000,
+  "wall_minutes": 68.86712805430095,
+  "validation_records": 750000,
+  "test_records": 187500,
+  "sensitivity_records": 187500,
+  "frozen_settings_verified": true,
+  "validation_test_disjoint": true,
+  "delta_zero_matches": 37500,
+  "automatic_tests_passed": 51,
+  "figures_png": 5,
+  "figures_pdf": 5,
+  "test_used_for_settings_selection": false,
+  "final_test_evaluated": true,
+  "report": "MAIN_REPORT.md"
+}

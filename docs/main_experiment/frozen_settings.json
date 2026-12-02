@@ -1,0 +1,13 @@
+{
+  "status": "frozen",
+  "selected_steps": 1000000,
+  "selected_pilot": "results/mixed_pilot_1m_v1",
+  "scope": "best eligible of two evaluated budgets at unchanged PPO settings",
+  "selection_plan": "configs/common_settings_selection_plan.json",
+  "selection_plan_sha256": "76e88e750b689b56ef6fe0d09e4060bd9743730590bba88e3a89bb1bd9d14249",
+  "main_config_sha256": "8ca33391ea671ae1eacf13aaf021be5e64f5ffc926e5c4d703b5ed49335de4cc",
+  "main_model_count": 75,
+  "main_total_training_steps": 75000000,
+  "source_sha256": "9bee418b79df355387eec7dda5aa32bfd674f24fb4edae5c999ed439d9121d03",
+  "test_used": false
+}

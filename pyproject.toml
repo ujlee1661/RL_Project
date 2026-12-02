@@ -11,6 +11,7 @@ dependencies = ["numpy>=2", "scipy>=1.14", "torch>=2.6", "gymnasium>=1,<2", "sta
 
 [project.optional-dependencies]
 dev = ["pytest>=8"]
+analysis = ["matplotlib>=3.9"]
 
 [project.scripts]
 rl-trading = "rl_trading.cli:main"

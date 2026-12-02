@@ -2,6 +2,8 @@
 
 `research_plan_project_final.md`에 정의된 합성 시장에서 신호 신뢰도 입력의 효과를 비교하는 Python 프로젝트입니다. Baseline, Oracle, Estimated(W=10/50/100)를 각각 PPO로 학습하고, 정확한 σ를 이용하는 Bayes DP와 같은 실현 경로에서 평가합니다.
 
+**최신 상태(2026-12-02): 본 실험 75모델·7,500만 스텝 학습, 검증·최종 test·입력 민감도 평가를 완료했습니다.** [최종 보고서](docs/main_experiment/MAIN_REPORT.md)에 결과·구간·한계를 정리했습니다.
+
 ## 설치
 
 프로젝트 루트에서 실행합니다. 현재 검증 환경은 macOS ARM64 / Python 3.14.3이며, 정확한 패키지 버전은 `requirements.lock.txt`에 저장합니다. 다른 OS/Python에서는 해당 버전의 wheel 지원을 확인해야 합니다.
@@ -43,14 +45,14 @@ Specialist 점검에 더해, `configs/main.json`을 복사하고 학습 시드�
 
 ## 본 실험
 
-`configs/main.json`의 초기 제안은 시드 5개, 모델당 1,000,000 스텝입니다. 파일럿을 통해 확정 후 사용합니다. 5개 정책 × 3개 비용 × 5개 시드 = 75회 학습입니다.
+`configs/main.json`과 `configs/main_frozen.json`은 파일럿 검증 후 모델당 1,000,000스텝, 시드 5개로 확정했습니다. 5개 정책 × 3개 비용 × 5개 시드 = 75회 학습입니다. [설정 선택 근거](docs/experiment_selection/COMMON_SETTINGS.md)와 `configs/main.freeze.json`에 선택 규칙·설정 해시·남은 학습 격차를 기록했습니다. 본 실험 및 최종 test는 완료했으며, [최종 보고서](docs/main_experiment/MAIN_REPORT.md)에 결과를 보관했습니다.
 
 ```bash
-rl-trading train --config configs/main.json --out results/main_v1
-rl-trading evaluate --config configs/main.json --out results/main_v1 --split validation
+rl-trading train --config configs/main_frozen.json --out results/main_v1
+rl-trading evaluate --config configs/main_frozen.json --out results/main_v1 --split validation
 # 설정을 확정한 후 최종 평가에만 test를 사용합니다.
-rl-trading evaluate --config configs/main.json --out results/main_v1 --split test
-rl-trading sensitivity --config configs/main.json --out results/main_v1 --split test
+rl-trading evaluate --config configs/main_frozen.json --out results/main_v1 --split test
+rl-trading sensitivity --config configs/main_frozen.json --out results/main_v1 --split test
 ```
 
 `sensitivity`는 학습된 Oracle의 σ 입력에만 지정된 δ를 적용하며, 시장 경로의 σ는 그대로입니다. 원래 Oracle 대비 paired 수익 변화와 학습 σ 범위 이탈 여부를 저장합니다. 선택 대조군은 설정의 `policies`에 다음 항목을 추가하면 됩니다. 비교 구조가 바뀌므로 별도 실행 폴더를 사용합니다.
@@ -135,4 +137,74 @@ python scripts/compare_pilots.py results/pilot_v1 results/pilot_500k_v1
 - [50만 스텝 파일럿](docs/pilots/500k/PILOT_REPORT.md): 기준 적용 13셀 중 11셀 통과.
 - [20만/50만 비교](docs/pilots/500k/COMPARISON_REPORT.md): 동일한 검증 경로에서 학습량 증가 효과 비교.
 
-`docs/pilots/`에는 결과 보고서·집계 지표·실행 설정·경로 은행 식별값을 보관합니다. 체크포인트와 경로별 원본 기록은 로컬 `results/`에 있으며 Git에는 포함하지 않습니다. 본 실험 및 최종 test 평가는 아직 수행하지 않았습니다.
+`docs/pilots/`에는 결과 보고서·집계 지표·실행 설정·경로 은행 식별값을 보관합니다. 체크포인트와 경로별 원본 기록은 로컬 `results/`에 있으며 Git에는 포함하지 않습니다. 본 실험 및 최종 test 결과는 [최종 보고서](docs/main_experiment/MAIN_REPORT.md)에 별도로 보관했습니다.
+
+## 혼합 σ 파일럿
+
+`configs/mixed_pilot.json`은 Baseline·Oracle·Estimated(50), 비용 0.3/1.0, 시드 0/1, 모델당 500,000스텝으로 구성합니다. 모델 12개가 에피소드마다 σ를 균등하게 다시 선택하는 혼합 환경에서 처음부터 학습합니다. 최종 test는 사용하지 않고 σ별 2,000개 validation 경로로 비교합니다.
+
+```bash
+python scripts/run_mixed_pilot.py --config configs/mixed_pilot.json --out results/mixed_pilot_v1 --jobs 3
+python scripts/summarize_mixed_pilot.py results/mixed_pilot_v1
+```
+
+결과는 `MIXED_PILOT_REPORT.md`, `mixed_results.json`, `validation/`에 저장합니다. `validation/paired.csv`는 정책−Baseline의 σ별 paired 비교, 보고서와 JSON은 σ를 동일 가중한 전체 평균 및 시드별 비교도 제공합니다. `configs/mixed_smoke.json`은 같은 구조의 짧은 실행 점검용입니다. 최종 설정을 정하기 위한 파일럿이므로 정책의 우열을 확증하는 최종 테스트로 해석하지 않습니다.
+
+실제 실행한 [혼합 파일럿 결과](docs/pilots/mixed_500k/MIXED_PILOT_REPORT.md)와 집계 지표는 `docs/pilots/mixed_500k/`에 보관했습니다.
+
+### 혼합 100만 스텝 비교와 공통 설정 선택
+
+`configs/mixed_pilot_1m.json`은 혼합 파일럿에서 학습량만 1,000,000스텝으로 늘린 설정입니다. 선택 규칙은 결과를 보기 전에 `configs/common_settings_selection_plan.json`에 저장합니다. Oracle의 Bayes 대비 학습 격차를 주 기준으로 사용하고, Oracle−Baseline 차이를 크게 만드는 설정은 선택 기준으로 삼지 않습니다.
+
+```bash
+python scripts/run_mixed_pilot.py --config configs/mixed_pilot_1m.json --out results/mixed_pilot_1m_v1 --jobs 3
+python scripts/summarize_mixed_pilot.py results/mixed_pilot_1m_v1
+python scripts/select_common_settings.py --old results/mixed_pilot_v1 --new results/mixed_pilot_1m_v1 --out docs/experiment_selection
+```
+
+선택 명령은 두 파일럿의 설정·소스·버전·공통 경로 일치를 검사한 뒤 `configs/main.json`과 `configs/main_frozen.json`에 공통 설정을 기록하고, `configs/main.freeze.json` 및 `docs/experiment_selection/`에 선택 근거와 설정 해시를 보관합니다. 본 실험 학습이나 test 평가는 자동으로 시작하지 않습니다. 후보는 기존 PPO 설정의 50만·100만 스텝 두 개이며, 전역 최적 하이퍼파라미터를 찾는 탐색은 아닙니다.
+
+
+### 공통 설정 확정 결과
+
+[50만·100만 스텝 비교 및 확정 근거](docs/experiment_selection/COMMON_SETTINGS.md), [100만 혼합 파일럿](docs/pilots/mixed_1m/MIXED_PILOT_REPORT.md)을 보관했습니다. Oracle의 기준 대비 regret 점수는 2.9944→2.6914, 전체 정책·비용·σ 동일 가중 평균 수익은 14.0966→14.3867로 변했습니다. 사전에 저장한 선택 규칙에 따라 100만 스텝을 채택했습니다. 모든 σ·시드가 개선되거나 수렴한 것은 아니며 남은 격차는 보고서에 공개합니다. 비교한 후보는 기존 PPO 설정의 50만·100만 학습량 두 가지입니다.
+
+- 공통 학습량: 1,000,000스텝, `learning_rate=0.0003`, `gamma=1.0`, `gae_lambda=0.95`, `ent_coef=0.0`.
+- 네트워크: 정책·가치 MLP 각 [64,64], 환경 4개, `n_steps=500`, `batch_size=100`, `n_epochs=10`.
+- 본 실험: 정책 5종 × 비용 3종 × 시드 5개 = 75모델, 총 75,000,000 학습 스텝.
+- 고정 파일: `configs/main_frozen.json`, 해시와 선택 기록: `configs/main.freeze.json`.
+- 본 실험 학습·최종 test는 별도로 실행하며, test 성적에 따른 설정·체크포인트 재선택은 하지 않습니다.
+
+## 고정 설정 본 실험 전체 실행
+
+`run_main_experiment.py`는 설정·소스 해시를 잠금 파일과 대조한 뒤 75개 모델을 각각 처음부터 학습하고, validation → test → Oracle 입력 오차 민감도 평가를 실행합니다. 실행 도중 평가 성적으로 설정이나 체크포인트를 다시 선택하지 않습니다. `--jobs`는 서로 다른 모델을 학습하는 로컬 작업 수이며, 모델당 환경 수 4개는 그대로입니다.
+
+```bash
+python scripts/run_main_experiment.py --config configs/main_frozen.json --out results/main_v1 --jobs 8
+python scripts/analyze_main_experiment.py results/main_v1
+```
+
+중단 후에는 같은 설정·소스·실행 코드로 `--resume`을 추가하면 완료한 모델과 평가 단계를 보존해 이어갑니다. 완료되지 않은 작업·평가 폴더는 기록을 보존한 뒤 같은 시드·경로로 다시 실행합니다.
+
+```bash
+python scripts/run_main_experiment.py --config configs/main_frozen.json --out results/main_v1 --jobs 8 --resume
+```
+
+모델은 `models/`, 작업별 로그는 `workers/`, 진행 상태는 `progress.json`, 실행 기록은 `orchestration.json`에 저장합니다. 검증은 750,000행, test는 187,500행, Oracle 민감도는 187,500행의 경로별 기록을 생성합니다. 각 단계의 `complete.json`이 완료 여부를 표시합니다. 분석은 `main_results.json`, `MAIN_REPORT.md`, `figures/`의 PNG·PDF를 생성합니다. 분석 도구는 `pip install -e '.[analysis]'` 또는 고정된 `requirements.lock.txt`로 설치합니다.
+
+전체 실행 점검에는 `configs/main_smoke.json`과 `--smoke`를 사용합니다. 이 설정은 본 실험과 별도의 test seed를 사용합니다. 실제 최종 test 데이터로 실행기를 디버깅하지 않습니다.
+
+
+## 최종 테스트 결과 요약
+
+각 수치는 σ 5개를 동일 가중하고 학습 시드 5개를 평균한, 100턴 에피소드당 합성 시장 순이익입니다.
+
+| 비용 | Baseline | Oracle | Estimated(10) | Estimated(50) | Estimated(100) |
+|---:|---:|---:|---:|---:|---:|
+| 0 | 51.86 | 51.96 | 51.95 | 51.96 | 51.82 |
+| 0.3 | 25.15 | 27.60 | 27.01 | 27.58 | 27.53 |
+| 1.0 | -0.40 | 3.82 | 3.55 | 3.42 | 3.57 |
+
+비용이 있는 두 조건의 전체 평균에서는 Oracle과 모든 Estimated 정책이 Baseline보다 높았습니다. c=0의 정책 차이 구간은 모두 0을 포함했습니다. W가 커질수록 추정 RMSE는 줄었지만 PPO 수익은 단조 증가하지 않았고, Oracle에도 고노이즈 조건의 손실과 최적 기준 대비 학습 격차가 남았습니다. 모든 σ의 우월성이나 보정된 연구 전체 유의성을 주장하지 않습니다.
+
+전체 실행 약 68.9분, 검증 750,000행·test 187,500행·민감도 187,500행을 생성했습니다. 같은 경로·시드 paired 비교와 시드 95% 구간은 [최종 보고서](docs/main_experiment/MAIN_REPORT.md), 집계 값은 `docs/main_experiment/main_results.json`, 그림은 `docs/main_experiment/figures/`에 있습니다. 대용량 경로별 원본과 체크포인트는 로컬 `results/main_v1/`에 남깁니다. test 성적에 따른 설정 변경이나 재학습은 하지 않았습니다.

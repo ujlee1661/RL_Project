@@ -1,0 +1,16 @@
+{
+  "status": "completed",
+  "phase": "completed",
+  "jobs": 8,
+  "smoke": false,
+  "started_unix": 1796193427.26273,
+  "runner_sha256": {
+    "run_main_experiment.py": "5726e922b8ea7ed22f56d15fdd49995a42a1a456a79bb96285f52e3113d3f07a",
+    "run_pilot_parallel.py": "ce5b0285d4b5a74c1286a9dacf09b73223c368385a780ad24f73971f24cfd05c"
+  },
+  "config_path": "configs/main_frozen.json",
+  "model_selection": "Final checkpoints only; frozen settings; no evaluation-driven retraining",
+  "completed_models": 75,
+  "finished_unix": 1796197559.2904131,
+  "wall_minutes": 68.86712805430095
+}
