@@ -61,6 +61,20 @@ rl-trading sensitivity --config configs/main_frozen.json --out results/main_v1 -
 "signal50": {"mode": "signal_rms", "window": 50}
 ```
 
+## 반합성 시뮬레이션 (사후 탐색 분석)
+
+본 실험의 75개 모델을 재학습 없이 S&P 500·삼성전자의 실제 정규화 수익률 경로에서 평가합니다. 신호는 실제 다음 날 수익률에 합성 잡음을 더한 것이라 거래 가능한 전략이 아닙니다. [계획서](docs/semisynthetic/SIMULATION_PLAN.md)와 [결과 보고서](docs/semisynthetic/SIMULATION_REPORT.md)에 설계와 결과를 정리했습니다.
+
+```bash
+pip install yfinance   # 데이터 수집에만 필요
+python scripts/run_semisynthetic.py fetch
+python scripts/run_semisynthetic.py run --stage s1 --out results/semisynthetic_v1   # σ 고정
+python scripts/run_semisynthetic.py run --stage s2 --out results/semisynthetic_v1   # σ 국면 변화
+python scripts/analyze_semisynthetic.py --run results/semisynthetic_v1 --figures docs/semisynthetic/figures
+```
+
+새 코드는 `src/rl_trading/`의 해시(본 실험 manifest)를 바꾸지 않도록 `scripts/`에 있습니다.
+
 ## 출력과 해석
 
 ```text

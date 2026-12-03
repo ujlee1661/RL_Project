@@ -1,0 +1,49 @@
+{
+  "stage": "s1",
+  "axes": [
+    "sigma_ratio",
+    "cost",
+    "policy",
+    "seed",
+    "window",
+    "draw"
+  ],
+  "sigma_ratios": [
+    0.25,
+    0.5,
+    1.0,
+    2.0,
+    4.0
+  ],
+  "costs": [
+    0.0,
+    0.3,
+    1.0
+  ],
+  "policies": [
+    "baseline",
+    "oracle",
+    "estimated10",
+    "estimated50",
+    "estimated100"
+  ],
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "noise_draws": 10,
+  "window_stride": 20,
+  "assets": [
+    "spx",
+    "samsung"
+  ],
+  "batch_equivalence": {
+    "probes": 7500,
+    "max_abs_difference": 1.1102230246251565e-15,
+    "sequential_fallback_cells": []
+  },
+  "bayes_dp_exact_checks": 300
+}

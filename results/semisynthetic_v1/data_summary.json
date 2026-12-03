@@ -1,0 +1,193 @@
+{
+  "spx": {
+    "ticker": "^GSPC",
+    "raw_csv": "data/raw/spx.csv",
+    "raw_sha256": "ae12e955c0694552b67c9ba309a559b9e84955ade58bffde3fedfef5dec43728",
+    "price_rows": 5283,
+    "dropped_rows": [],
+    "normalized": {
+      "days": 5222,
+      "first": "2005-04-01",
+      "last": "2025-12-31",
+      "mean": 0.03786940960864595,
+      "std": 1.0572940069188705,
+      "skew": -0.7943467042537319,
+      "excess_kurtosis": 3.5120697869176265,
+      "min": -8.505044026574833,
+      "max": 4.365160850019938,
+      "frac_abs_gt_4": 0.0036384527001148987,
+      "raw_daily_vol": 0.012134840828161828,
+      "mean_scale": 0.010188420451340621
+    }
+  },
+  "samsung": {
+    "ticker": "005930.KS",
+    "raw_csv": "data/raw/samsung.csv",
+    "raw_sha256": "47a4b38e2933c35dedf4f4bed387a6b3dc4696dbf44c1d528c8389b0436a9043",
+    "price_rows": 5161,
+    "dropped_rows": [
+      [
+        "2005-02-08",
+        "zero volume, unchanged close"
+      ],
+      [
+        "2005-02-09",
+        "zero volume, unchanged close"
+      ],
+      [
+        "2005-02-10",
+        "zero volume, unchanged close"
+      ],
+      [
+        "2005-03-01",
+        "zero volume, unchanged close"
+      ],
+      [
+        "2005-04-05",
+        "zero volume, unchanged close"
+      ],
+      [
+        "2005-05-05",
+        "zero volume, unchanged close"
+      ],
+      [
+        "2005-06-06",
+        "zero volume, unchanged close"
+      ],
+      [
+        "2005-08-15",
+        "zero volume, unchanged close"
+      ],
+      [
+        "2005-09-19",
+        "zero volume, unchanged close"
+      ],
+      [
+        "2005-10-03",
+        "zero volume, unchanged close"
+      ],
+      [
+        "2008-05-01",
+        "zero volume, unchanged close"
+      ],
+      [
+        "2008-05-05",
+        "zero volume, unchanged close"
+      ],
+      [
+        "2008-05-12",
+        "zero volume, unchanged close"
+      ],
+      [
+        "2008-06-06",
+        "zero volume, unchanged close"
+      ],
+      [
+        "2008-08-15",
+        "zero volume, unchanged close"
+      ],
+      [
+        "2008-09-15",
+        "zero volume, unchanged close"
+      ],
+      [
+        "2008-10-03",
+        "zero volume, unchanged close"
+      ],
+      [
+        "2008-12-25",
+        "zero volume, unchanged close"
+      ],
+      [
+        "2008-12-31",
+        "zero volume, unchanged close"
+      ],
+      [
+        "2015-08-14",
+        "zero volume, unchanged close"
+      ],
+      [
+        "2017-09-26",
+        "zero volume, unchanged close"
+      ],
+      [
+        "2018-04-30",
+        "zero volume, unchanged close"
+      ],
+      [
+        "2018-05-02",
+        "zero volume, unchanged close"
+      ],
+      [
+        "2018-05-03",
+        "zero volume, unchanged close"
+      ],
+      [
+        "2020-03-09",
+        "zero volume, unchanged close"
+      ],
+      [
+        "2020-03-12",
+        "zero volume, unchanged close"
+      ],
+      [
+        "2022-01-26",
+        "zero volume, unchanged close"
+      ],
+      [
+        "2022-02-08",
+        "zero volume, unchanged close"
+      ],
+      [
+        "2022-02-09",
+        "zero volume, unchanged close"
+      ],
+      [
+        "2022-02-21",
+        "zero volume, unchanged close"
+      ],
+      [
+        "2022-02-22",
+        "zero volume, unchanged close"
+      ],
+      [
+        "2022-02-23",
+        "zero volume, unchanged close"
+      ],
+      [
+        "2022-02-28",
+        "zero volume, unchanged close"
+      ],
+      [
+        "2022-03-04",
+        "zero volume, unchanged close"
+      ],
+      [
+        "2022-03-10",
+        "zero volume, unchanged close"
+      ],
+      [
+        "2022-03-15",
+        "zero volume, unchanged close"
+      ],
+      [
+        "2022-03-17",
+        "zero volume, unchanged close"
+      ]
+    ],
+    "normalized": {
+      "days": 5100,
+      "first": "2005-04-04",
+      "last": "2025-12-30",
+      "mean": 0.03304339246392764,
+      "std": 1.045057052378534,
+      "skew": 0.12081120087899364,
+      "excess_kurtosis": 1.3091520857913608,
+      "min": -5.472686956021913,
+      "max": 5.68768614983822,
+      "frac_abs_gt_4": 0.00196078431372549,
+      "raw_daily_vol": 0.018225365222026762,
+      "mean_scale": 0.01739484212949248
+    }
+  }
+}

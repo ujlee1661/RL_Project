@@ -1,0 +1,440 @@
+{
+  "stage": "s1",
+  "smoke": false,
+  "semisynthetic_config": {
+    "main_config": "configs/main_frozen.json",
+    "main_run": "results/main_v1",
+    "raw_dir": "data/raw",
+    "assets": {
+      "spx": {
+        "ticker": "^GSPC",
+        "name": "S&P 500",
+        "max_abs_daily_log_return": 0.25
+      },
+      "samsung": {
+        "ticker": "005930.KS",
+        "name": "Samsung Electronics",
+        "max_abs_daily_log_return": 0.35
+      }
+    },
+    "start": "2005-01-01",
+    "end_exclusive": "2026-01-01",
+    "ewma_lambda": 0.94,
+    "burn_in": 60,
+    "window_stride": 20,
+    "noise_draws": 10,
+    "noise_seed": 42001,
+    "probe_paths_per_cell": 10,
+    "subperiods": {
+      "gfc_2008": [
+        "2008-09-01",
+        "2009-03-31"
+      ],
+      "covid_2020": [
+        "2020-02-15",
+        "2020-04-30"
+      ],
+      "rates_2022": [
+        "2022-01-01",
+        "2022-12-31"
+      ]
+    },
+    "s2": {
+      "switch_step": 50,
+      "scenarios": [
+        [
+          0.5,
+          4.0
+        ],
+        [
+          4.0,
+          0.5
+        ],
+        [
+          1.0,
+          4.0
+        ]
+      ]
+    },
+    "smoke": {
+      "assets": [
+        "spx"
+      ],
+      "noise_draws": 1,
+      "window_stride": 100,
+      "probe_paths_per_cell": 3
+    },
+    "asset_ids": {
+      "spx": 0,
+      "samsung": 1
+    }
+  },
+  "main_config": {
+    "horizon": 100,
+    "tau": 1.0,
+    "sigma_ratios": [
+      0.25,
+      0.5,
+      1.0,
+      2.0,
+      4.0
+    ],
+    "costs": [
+      0.0,
+      0.3,
+      1.0
+    ],
+    "calibration": 100,
+    "policies": {
+      "baseline": {
+        "mode": "none"
+      },
+      "oracle": {
+        "mode": "log_sigma"
+      },
+      "estimated10": {
+        "mode": "error_rms",
+        "window": 10
+      },
+      "estimated50": {
+        "mode": "error_rms",
+        "window": 50
+      },
+      "estimated100": {
+        "mode": "error_rms",
+        "window": 100
+      }
+    },
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "split_seeds": {
+      "train": 12001,
+      "validation": 22001,
+      "test": 32001
+    },
+    "episodes": {
+      "validation": 2000,
+      "test": 500
+    },
+    "total_timesteps": 1000000,
+    "n_envs": 4,
+    "torch_threads": 1,
+    "network": [
+      64,
+      64
+    ],
+    "ppo": {
+      "learning_rate": 0.0003,
+      "n_steps": 500,
+      "batch_size": 100,
+      "n_epochs": 10,
+      "gamma": 1.0,
+      "gae_lambda": 0.95,
+      "clip_range": 0.2,
+      "ent_coef": 0.0,
+      "vf_coef": 0.5,
+      "max_grad_norm": 0.5,
+      "normalize_advantage": true
+    },
+    "sensitivity_deltas": [
+      -0.5,
+      -0.25,
+      0.0,
+      0.25,
+      0.5
+    ]
+  },
+  "main_run": "results/main_v1",
+  "main_git_commit": "45a12c086e135626772723e552f8deeb189468e8",
+  "model_sha256": {
+    "baseline_c0_seed0.zip": "9e99a564397be2264c728fd7bc75382703bae02dfd32f91fdcd9d441a9571982",
+    "baseline_c0_seed1.zip": "a2cd9e786f7e222a8558cafca4c4750d3edd53273435be81b3c011fa05b2ff17",
+    "baseline_c0_seed2.zip": "0b388979d2ffd6560a48dd82d35f767649f5374d63963ebc30114ef5fa6647bb",
+    "baseline_c0_seed3.zip": "8111ccef51b74e9ad8bd528cbb4777c6476a5be508972090489a6b0b6003a9b7",
+    "baseline_c0_seed4.zip": "258bb41e281adf63229a6dc5faaf2934ce8ed5fb793579ad72777ce64134d0c6",
+    "oracle_c0_seed0.zip": "c10d9e61c4b4b3d65d791ef0e2026f57599bb3b22725f1be9eba1b290c104f79",
+    "oracle_c0_seed1.zip": "64b2799dc5cd1b0ee302fff1176e1e5c35fe8939d9dc50191c247075c9ec6f35",
+    "oracle_c0_seed2.zip": "02ade102711ae4498339a931dbf81f9bfd59e0be4be850a0415574ead7918319",
+    "oracle_c0_seed3.zip": "4fd755e4c42b2d519961a32e76161e2f300f968868e22e756fd451f776818bca",
+    "oracle_c0_seed4.zip": "5ca6f31017d56d7fa121fb9987176eafde7b4cf528c0c33650be0183705dd7df",
+    "estimated10_c0_seed0.zip": "863b11d46bbdbfea355366b6eef19c39dcf725af0244820dae972e711b9a7cd0",
+    "estimated10_c0_seed1.zip": "7280f5bc45b0321722eb1fbcf14403a3ff0e2c558337b92b34d46b127e8b01a4",
+    "estimated10_c0_seed2.zip": "5dd364428eafbbf16ebac5fd72ebe8643deb41fff0ad2446f527477032261e3c",
+    "estimated10_c0_seed3.zip": "43fa1ed65590eef9966415cb5c9a6a777596a4fa1933c43af9c29c63f603d319",
+    "estimated10_c0_seed4.zip": "e6ad2a895508d87c3a51bb45d8f062f4b9442103297072072b31242174086a7f",
+    "estimated50_c0_seed0.zip": "afd67c3d5a85deee1ecec8b36910abf08d51b8d2c76f08cf82531a01365ef594",
+    "estimated50_c0_seed1.zip": "39202e0d928d3c2ab4acaaec098b59897d00166bcb35adca41ac745062d050c2",
+    "estimated50_c0_seed2.zip": "4e955a7a4f5e8a0637f9e36f5bb18433a68f2d5f1d86a8784eafc1f1197dde3c",
+    "estimated50_c0_seed3.zip": "98a5c7fdb11bb579ea243e59a821f5afd3dc7fdbed772707de27553e5985049a",
+    "estimated50_c0_seed4.zip": "03b10a0cc0cabe8c7b8ef87ef94d9b051ca01f27f903843dd8f770c2d977c2ad",
+    "estimated100_c0_seed0.zip": "1bed0fb25d9e4c609a586aab96312ce86d6c738c5c3e05bdab0ab70c889cc980",
+    "estimated100_c0_seed1.zip": "0567de9cc3551a5843a191b7dda9d30e7350d2f55cdc6db654ceaa00b0fa3d9f",
+    "estimated100_c0_seed2.zip": "1ac1e5ebf554cb0e1dac22a0f39453bf1c61cb9b6f180d6d3f93c72974dda8c4",
+    "estimated100_c0_seed3.zip": "05831c170d72a35de68062b68c76be358a1985c3cccb0c9dac2cd1a56c3ea1de",
+    "estimated100_c0_seed4.zip": "3f4ddba76a22ff4455b3201cb059a768d3a4dc177bceb1804656dfdf9cf6f1a2",
+    "baseline_c0.3_seed0.zip": "44f61740813ca83ac31722a620554ab3d82e3bc3bf05da8a5862c5e9aedc8786",
+    "baseline_c0.3_seed1.zip": "0f7c854ff7382d360dd5d9bee71cc347f40dfc60213708a2131cd87c371d818d",
+    "baseline_c0.3_seed2.zip": "495dc52bb589a90c2bdb15bccfe3eab6a2e52bbd553c33f9efeb1840e7c04b66",
+    "baseline_c0.3_seed3.zip": "e9ce79a6f4508bac66c27244084cab833187eb6f083f9086cdf27ca0dfa4083f",
+    "baseline_c0.3_seed4.zip": "183b4df820333e2901b7bf4ed23cbee9a2e5f8bae8d1a535b5113c494271eaa2",
+    "oracle_c0.3_seed0.zip": "143447b1ca823b05863e4b432511c142cd0cab4d506e782b03b902e6af605068",
+    "oracle_c0.3_seed1.zip": "e84b7d9f519438f01ffb617c25d1222dc42b009db9128724b7b466c747ec1ea1",
+    "oracle_c0.3_seed2.zip": "d86e3ece569a2596d62d1b55a1110ee16813d83391ff20e54c2ae090515b1f56",
+    "oracle_c0.3_seed3.zip": "0ed24baeec8b3ad5b91350a241ba012f6fd18427d6f9c40e0da0329fa83be2ec",
+    "oracle_c0.3_seed4.zip": "c7e4f598cdfe5503da5a7ff96e658aad9f7f368ae178f0163c026ee714dec6b2",
+    "estimated10_c0.3_seed0.zip": "0e4a7c5d97e7785ba71ab67f856995690e17c8b4565727d645dc2ef94b029eca",
+    "estimated10_c0.3_seed1.zip": "7c985813a24e7de4e0677c5476bb4d8ca95948697ebf9489f20a1c033f0e9b9c",
+    "estimated10_c0.3_seed2.zip": "489e0ad6b8b58d4b693f4928b2dc06017f6a764e2f69b1a7a37a0a9a1f99a9cd",
+    "estimated10_c0.3_seed3.zip": "011299082b9742aad36a23c82389f9eed4190a056f4aad6149020482d83618aa",
+    "estimated10_c0.3_seed4.zip": "be3c9182b195f2a4c0a752540af55fd118ab11c11cf290e33b26e6e544fc5e22",
+    "estimated50_c0.3_seed0.zip": "3db5da08ac83ef54c3a01f87254fe073aa39c115f4f345c57d59145e101b0cb3",
+    "estimated50_c0.3_seed1.zip": "f865e250251853efc2df9cd39f3e7d806367cda659ec2829d6c552ed12b01093",
+    "estimated50_c0.3_seed2.zip": "6ce84f5eadcac761258eae9637fa50005132a9847408ec95f8ac3457109a3821",
+    "estimated50_c0.3_seed3.zip": "6b2f124b6b7d8da1822953271adc68e192941d63dc115ab540989813db2973ef",
+    "estimated50_c0.3_seed4.zip": "c3566d1b04fb05b0b0bea2a195fa3d8951ac2005aa298e805bb7c74c4a535dd0",
+    "estimated100_c0.3_seed0.zip": "d7d8df1dc5a2790255c2fd5461969966b812355a2f441b04a5526f69f12d5978",
+    "estimated100_c0.3_seed1.zip": "457d09a77b03a3ae16d3717564358394d07b2f80a66ad0c809aa3ca04b829796",
+    "estimated100_c0.3_seed2.zip": "60b7c86bb3b611ef213ecad9c8c3114b2092d15fbab3f84669b355dedb11f562",
+    "estimated100_c0.3_seed3.zip": "a2971ba9f9d97abf1d2eeb602c586a2a71fd3ac01239c2dec804139d0c86c1d7",
+    "estimated100_c0.3_seed4.zip": "255d68da83d13c1851b378486e30d58ca82495cc64c077fedf72dcee7d6f224d",
+    "baseline_c1_seed0.zip": "baea5bf43f06a7ec913c86f30b5cb9a0fc0686ced5c3cdd0d8f55bacca5048e2",
+    "baseline_c1_seed1.zip": "401c26dcf2f74c484fa3f76124965bc66e33db89b7d7212ca822b0dcc3782078",
+    "baseline_c1_seed2.zip": "74522c0d44f484aff5b6fcb459c0317f2744091eab4b46c5a5682a4312aa3a26",
+    "baseline_c1_seed3.zip": "c051847e98a554f9c2b986ae38b04b4b55238bae956714e36eaef11e96fcdb0c",
+    "baseline_c1_seed4.zip": "862180914461d80d541410b8ec26f37929400aa8215f3477ebd188698fc416b2",
+    "oracle_c1_seed0.zip": "e20ee7833bec1877a63cff73f3bfeed177565aea3834c8a1c99acc533fd5913c",
+    "oracle_c1_seed1.zip": "86563c7cab341edff6d58be0f0e6870a7527d0eae34f8d06be02ab69728a4d37",
+    "oracle_c1_seed2.zip": "2c3e51d62e045704d513d5d47a106b66f1c08482c9c781cfe632be17080a7bf6",
+    "oracle_c1_seed3.zip": "335f47a67b3d5cc0c6ecdff980637949fce0590e571d1601e0428b335008ae6b",
+    "oracle_c1_seed4.zip": "219f873e7b213b54f272d2c6a318ac7345d12f4642824856fe2179d2e54ef9de",
+    "estimated10_c1_seed0.zip": "5166c9da5a6361da3613ffd77eba8704d86a563a2010c4d659ce47d6e747da85",
+    "estimated10_c1_seed1.zip": "88d0c2d77e54adb24d6070168066821e8c4d183012be0fa17efe1c5197029886",
+    "estimated10_c1_seed2.zip": "7114cd275d54994d4c74ce5b4e89b7def201ce4c2052da088596f8c38a8b2916",
+    "estimated10_c1_seed3.zip": "ebef0781f9d82666107764702f045bdd6fdf6ac20291bb7800cff57a58aa64f8",
+    "estimated10_c1_seed4.zip": "a3592f445f4d762424d7d94094d3dac7c0c9c63a7c20a6a764a404e275e23186",
+    "estimated50_c1_seed0.zip": "027601ce0f45fa7c82c88dee2a0b8cc9a608f32657679e53c66608d21d1b0720",
+    "estimated50_c1_seed1.zip": "bc23394687d4084a5921d8c1cb8bbedea9d256182b29b14f7a81aa04d7d94a6b",
+    "estimated50_c1_seed2.zip": "a08b457ab05ac55a765252bb41a4469cffb5c517084272af390116aa37031671",
+    "estimated50_c1_seed3.zip": "c4f6cfef3187a053b8414db84086e51f87c35946887b72a162d75166af164ef0",
+    "estimated50_c1_seed4.zip": "744f1542f7a1935be6cad24b84524454e8f9c1ee02d55c4861f73c4108ffd8a0",
+    "estimated100_c1_seed0.zip": "fb7a4702d6031eb1d695a25d838e3789e24047d1c55afcf0a4667d91b0946322",
+    "estimated100_c1_seed1.zip": "8ea8d6db8ad3d03110ae9444b737b0f70f3ba11f17c2748a77c580d576956537",
+    "estimated100_c1_seed2.zip": "3383c04ed2aa4047f466558626d07b31f646e5b41679555d6e2b039fe9c509c3",
+    "estimated100_c1_seed3.zip": "2674adb52c7a55175b293a2abf790c01869094ba66399f05819a4263d31272dc",
+    "estimated100_c1_seed4.zip": "74f12f609f191a6e725f89a2e3088403394f15882052638d34fdb9c1f5a8ab7d"
+  },
+  "data": {
+    "spx": {
+      "ticker": "^GSPC",
+      "raw_csv": "data/raw/spx.csv",
+      "raw_sha256": "ae12e955c0694552b67c9ba309a559b9e84955ade58bffde3fedfef5dec43728",
+      "price_rows": 5283,
+      "dropped_rows": [],
+      "normalized": {
+        "days": 5222,
+        "first": "2005-04-01",
+        "last": "2025-12-31",
+        "mean": 0.03786940960864595,
+        "std": 1.0572940069188705,
+        "skew": -0.7943467042537319,
+        "excess_kurtosis": 3.5120697869176265,
+        "min": -8.505044026574833,
+        "max": 4.365160850019938,
+        "frac_abs_gt_4": 0.0036384527001148987,
+        "raw_daily_vol": 0.012134840828161828,
+        "mean_scale": 0.010188420451340621
+      }
+    },
+    "samsung": {
+      "ticker": "005930.KS",
+      "raw_csv": "data/raw/samsung.csv",
+      "raw_sha256": "47a4b38e2933c35dedf4f4bed387a6b3dc4696dbf44c1d528c8389b0436a9043",
+      "price_rows": 5161,
+      "dropped_rows": [
+        [
+          "2005-02-08",
+          "zero volume, unchanged close"
+        ],
+        [
+          "2005-02-09",
+          "zero volume, unchanged close"
+        ],
+        [
+          "2005-02-10",
+          "zero volume, unchanged close"
+        ],
+        [
+          "2005-03-01",
+          "zero volume, unchanged close"
+        ],
+        [
+          "2005-04-05",
+          "zero volume, unchanged close"
+        ],
+        [
+          "2005-05-05",
+          "zero volume, unchanged close"
+        ],
+        [
+          "2005-06-06",
+          "zero volume, unchanged close"
+        ],
+        [
+          "2005-08-15",
+          "zero volume, unchanged close"
+        ],
+        [
+          "2005-09-19",
+          "zero volume, unchanged close"
+        ],
+        [
+          "2005-10-03",
+          "zero volume, unchanged close"
+        ],
+        [
+          "2008-05-01",
+          "zero volume, unchanged close"
+        ],
+        [
+          "2008-05-05",
+          "zero volume, unchanged close"
+        ],
+        [
+          "2008-05-12",
+          "zero volume, unchanged close"
+        ],
+        [
+          "2008-06-06",
+          "zero volume, unchanged close"
+        ],
+        [
+          "2008-08-15",
+          "zero volume, unchanged close"
+        ],
+        [
+          "2008-09-15",
+          "zero volume, unchanged close"
+        ],
+        [
+          "2008-10-03",
+          "zero volume, unchanged close"
+        ],
+        [
+          "2008-12-25",
+          "zero volume, unchanged close"
+        ],
+        [
+          "2008-12-31",
+          "zero volume, unchanged close"
+        ],
+        [
+          "2015-08-14",
+          "zero volume, unchanged close"
+        ],
+        [
+          "2017-09-26",
+          "zero volume, unchanged close"
+        ],
+        [
+          "2018-04-30",
+          "zero volume, unchanged close"
+        ],
+        [
+          "2018-05-02",
+          "zero volume, unchanged close"
+        ],
+        [
+          "2018-05-03",
+          "zero volume, unchanged close"
+        ],
+        [
+          "2020-03-09",
+          "zero volume, unchanged close"
+        ],
+        [
+          "2020-03-12",
+          "zero volume, unchanged close"
+        ],
+        [
+          "2022-01-26",
+          "zero volume, unchanged close"
+        ],
+        [
+          "2022-02-08",
+          "zero volume, unchanged close"
+        ],
+        [
+          "2022-02-09",
+          "zero volume, unchanged close"
+        ],
+        [
+          "2022-02-21",
+          "zero volume, unchanged close"
+        ],
+        [
+          "2022-02-22",
+          "zero volume, unchanged close"
+        ],
+        [
+          "2022-02-23",
+          "zero volume, unchanged close"
+        ],
+        [
+          "2022-02-28",
+          "zero volume, unchanged close"
+        ],
+        [
+          "2022-03-04",
+          "zero volume, unchanged close"
+        ],
+        [
+          "2022-03-10",
+          "zero volume, unchanged close"
+        ],
+        [
+          "2022-03-15",
+          "zero volume, unchanged close"
+        ],
+        [
+          "2022-03-17",
+          "zero volume, unchanged close"
+        ]
+      ],
+      "normalized": {
+        "days": 5100,
+        "first": "2005-04-04",
+        "last": "2025-12-30",
+        "mean": 0.03304339246392764,
+        "std": 1.045057052378534,
+        "skew": 0.12081120087899364,
+        "excess_kurtosis": 1.3091520857913608,
+        "min": -5.472686956021913,
+        "max": 5.68768614983822,
+        "frac_abs_gt_4": 0.00196078431372549,
+        "raw_daily_vol": 0.018225365222026762,
+        "mean_scale": 0.01739484212949248
+      }
+    }
+  },
+  "script_sha256": {
+    "scripts/semisynthetic.py": "39b62b7681f25a870b6a7382cc69d6b3065010d3bc0d5bc3ce48190df3ef5146",
+    "scripts/run_semisynthetic.py": "2bdd48b65afa4d5d8a6d74f307e24dac5f51e3363575e858403ba012b317f03b"
+  },
+  "git_commit": "86d7edb1d3e4160858cf47a23b84b26e0cb31296",
+  "python": "3.14.3",
+  "platform": "macOS-15.2-arm64-arm-64bit-Mach-O",
+  "packages": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "torch": "2.15.0",
+    "gymnasium": "1.4.0",
+    "stable-baselines3": "2.9.2",
+    "yfinance": "1.8.0",
+    "pandas": "3.1.2"
+  }
+}

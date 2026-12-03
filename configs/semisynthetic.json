@@ -1,0 +1,32 @@
+{
+  "main_config": "configs/main_frozen.json",
+  "main_run": "results/main_v1",
+  "raw_dir": "data/raw",
+  "assets": {
+    "spx": {"ticker": "^GSPC", "name": "S&P 500", "max_abs_daily_log_return": 0.25},
+    "samsung": {"ticker": "005930.KS", "name": "Samsung Electronics", "max_abs_daily_log_return": 0.35}
+  },
+  "start": "2005-01-01",
+  "end_exclusive": "2026-01-01",
+  "ewma_lambda": 0.94,
+  "burn_in": 60,
+  "window_stride": 20,
+  "noise_draws": 10,
+  "noise_seed": 42001,
+  "probe_paths_per_cell": 10,
+  "subperiods": {
+    "gfc_2008": ["2008-09-01", "2009-03-31"],
+    "covid_2020": ["2020-02-15", "2020-04-30"],
+    "rates_2022": ["2022-01-01", "2022-12-31"]
+  },
+  "s2": {
+    "switch_step": 50,
+    "scenarios": [[0.5, 4.0], [4.0, 0.5], [1.0, 4.0]]
+  },
+  "smoke": {
+    "assets": ["spx"],
+    "noise_draws": 1,
+    "window_stride": 100,
+    "probe_paths_per_cell": 3
+  }
+}

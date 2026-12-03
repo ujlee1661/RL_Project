@@ -1,0 +1,10 @@
+{
+  "status": "completed",
+  "seconds": 147.39980578422546,
+  "finished_unix": 1796282125.487317,
+  "batch_equivalence": {
+    "probes": 4500,
+    "max_abs_difference": 1.7763568394002505e-15,
+    "sequential_fallback_cells": []
+  }
+}

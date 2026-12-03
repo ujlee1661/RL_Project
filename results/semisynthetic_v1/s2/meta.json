@@ -1,0 +1,61 @@
+{
+  "stage": "s2",
+  "axes": [
+    "scenario",
+    "cost",
+    "policy",
+    "seed",
+    "step|episode"
+  ],
+  "scenarios": [
+    [
+      0.5,
+      4.0
+    ],
+    [
+      4.0,
+      0.5
+    ],
+    [
+      1.0,
+      4.0
+    ]
+  ],
+  "switch_step": 50,
+  "costs": [
+    0.0,
+    0.3,
+    1.0
+  ],
+  "policies": [
+    "baseline",
+    "oracle",
+    "estimated10",
+    "estimated50",
+    "estimated100"
+  ],
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "estimated_policies": [
+    "estimated10",
+    "estimated50",
+    "estimated100"
+  ],
+  "noise_draws": 10,
+  "window_stride": 20,
+  "assets": [
+    "spx",
+    "samsung"
+  ],
+  "batch_equivalence": {
+    "probes": 4500,
+    "max_abs_difference": 1.7763568394002505e-15,
+    "sequential_fallback_cells": []
+  },
+  "schedule_dp_exact_checks": 180
+}
